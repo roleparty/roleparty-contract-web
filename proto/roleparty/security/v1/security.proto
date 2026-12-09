@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package roleparty.security.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service SecurityService {
+  rpc RequestSignInCode(RequestSignInCodeRequest) returns (RequestSignInCodeResponse);
+  rpc SignIn(SignInRequest) returns (SignInResponse);
+  rpc SignOut(SignOutRequest) returns (SignOutResponse);
+}
+
+enum SecurityError {
+  SECURITY_ERROR_UNSPECIFIED = 0;
+  SECURITY_ERROR_INVALID_EMAIL_ADDRESS = 1;
+  SECURITY_ERROR_INVALID_CODE = 2;
+  SECURITY_ERROR_INVALID_DEVICE_PUBLIC_KEY = 3;
+  SECURITY_ERROR_TOO_MANY_ATTEMPTS = 4;
+}
+
+message Session {
+  string id = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message RequestSignInCodeRequest {
+  string email_address = 1;
+}
+
+message SignInCodeSent {}
+
+message RequestSignInCodeResponse {
+  oneof outcome {
+    SignInCodeSent sent = 1;
+    SecurityError error = 2;
+  }
+}
+
+message SignInRequest {
+  string email_address = 1;
+  string code = 2;
+  bytes device_public_key = 3;
+  string device_name = 4;
+}
+
+message SignInResponse {
+  oneof outcome {
+    Session session = 1;
+    SecurityError error = 2;
+  }
+}
+
+message SignOutRequest {}
+
+message SignOutResponse {}
