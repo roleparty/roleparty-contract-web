@@ -1,0 +1,9 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ci:
+    uses: roleparty/roleparty-ci/.github/workflows/rust.yml@main
