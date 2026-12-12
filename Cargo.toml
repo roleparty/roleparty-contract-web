@@ -9,6 +9,9 @@ tonic = "0.14.9"
 tonic-prost = "0.14.9"
 prost = "0.14.6"
 prost-types = "0.14.6"
+p256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "std"] }
+base64 = "0.23.1"
+rand = "0.10.5"
 
 [build-dependencies]
 tonic-prost-build = "0.14.9"
